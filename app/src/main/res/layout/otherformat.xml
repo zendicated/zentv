@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    >
+
+    <SurfaceView
+        android:id="@+id/surface"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:layout_gravity="center" />
+
+
+    <ProgressBar
+        android:id="@+id/load"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:visibility="visible"
+        android:layout_gravity="center"
+        />
+
+
+    <MediaController
+        android:id="@+id/mediaController"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true" >
+    </MediaController>
+
+
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginBottom="55dp"
+        android:layout_gravity="bottom"
+        android:foregroundGravity="center_horizontal"
+        android:orientation="horizontal"
+        android:gravity="center_horizontal">
+
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/previous_icon"
+            android:visibility="invisible"
+            android:id="@+id/btn_prev"
+
+            >
+
+        </ImageView>
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/pause_icon"
+            android:layout_marginLeft="25dp"
+            android:id="@+id/btn_play"
+
+            >
+
+        </ImageView>
+
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/next_icon"
+            android:layout_marginLeft="25dp"
+            android:visibility="invisible"
+            android:id="@+id/btn_next"
+
+            >
+
+        </ImageView>
+
+
+    </LinearLayout>
+
+
+
+
+
+    <SeekBar
+        android:id="@+id/seekBar1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="39dp" />
+
+
+</FrameLayout>
