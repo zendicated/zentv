@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "662950200332",
+    "firebase_url": "https://zentv-226710.firebaseio.com",
+    "project_id": "zentv-226710",
+    "storage_bucket": "zentv-226710.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:662950200332:android:5026b69e9d7093e9",
+        "android_client_info": {
+          "package_name": "com.app.androidlivetv"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "662950200332-r0a3rgmb50r0nuj45b72olk7mar5k0sc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.androidlivetv",
+            "certificate_hash": "00b271f9ea5e2f79e1962675810fb034a4433976"
+          }
+        },
+        {
+          "client_id": "662950200332-m4gqb1bj1qiv50q74gp2mdkrvfoqrk30.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3_DHQ3ybLFvfWNOvhhbH0HNVROlkm9QY"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "662950200332-m4gqb1bj1qiv50q74gp2mdkrvfoqrk30.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

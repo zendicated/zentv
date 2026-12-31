@@ -1,0 +1,149 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 27
+    buildToolsVersion '27.0.3'
+    defaultConfig {
+        applicationId "com.app.androidlivetv"
+        manifestPlaceholders = [manifestApplicationId: "${applicationId}",
+                                onesignal_app_id: "d66e0bf7-e79b-429d-83fc-12a12f8bdee8",
+                                onesignal_google_project_number: "826034084505"]
+
+        minSdkVersion 17
+        targetSdkVersion 27
+        versionCode 1
+        versionName "1.0"
+        multiDexEnabled true
+    }
+
+    dexOptions {
+        javaMaxHeapSize "4g"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['libs']
+        }
+    }
+
+    dataBinding {
+        enabled = true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+
+    packagingOptions {
+        exclude 'META-INF/rxjava.properties'
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+
+
+repositories {
+    jcenter()
+    maven { url "https://jitpack.io" }
+    mavenCentral()
+}
+
+dependencies {
+
+    /*androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2', {
+        exclude group: 'com.android.support', module: 'support-annotations'
+    })*/
+
+    implementation 'com.android.support:support-v4:27.+'
+
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    testImplementation 'junit:junit:4.12'
+    implementation files('libs/picasso-2.4.0.jar')
+    implementation files('libs/YouTubeAndroidPlayerApi.jar')
+    implementation files('libs/glide-3.6.1.jar')
+
+    implementation files('libs/dagger-2.7.jar')
+    implementation files('libs/javax.inject-1.jar')
+    implementation files('libs/rxjava-1.2.0.jar')
+    implementation files('libs/eventbus-2.2.1.jar')
+//    implementation files('libs/vungle-publisher-adaptive-id-4.1.0.jar')
+
+    implementation 'com.android.support:appcompat-v7:27.1.1'
+    implementation 'it.neokree:MaterialTabs:0.11'
+    implementation project(':InitActivity')
+    implementation 'com.onesignal:OneSignal:2.+@aar'
+    implementation 'de.mrmaffen:vlc-android-sdk:2.0.6'
+    implementation 'com.android.support:multidex:1.0.3'
+    implementation 'com.android.support:recyclerview-v7:27.1.1'
+    implementation 'com.android.support:leanback-v17:23.1.1'
+    implementation 'ch.acra:acra:4.9.0'
+    implementation 'com.mcxiaoke.volley:library-aar:1.0.1'
+    implementation project(':ytplayer')
+    implementation 'com.google.apis:google-api-services-youtube:v3-rev181-1.22.0'
+
+
+    /*compile "android.arch.lifecycle:runtime:1.0.0"
+    compile "android.arch.lifecycle:extensions:1.0.0"
+    annotationProcessor "android.arch.lifecycle:compiler:1.0.0"*/
+
+    implementation "android.arch.lifecycle:extensions:1.1.1"
+    /*compile "android.arch.lifecycle:runtime:1.0.0"*/
+    annotationProcessor "android.arch.lifecycle:compiler:1.0.0"
+
+    implementation "io.reactivex.rxjava2:rxjava:2.1.6"
+    implementation 'io.reactivex.rxjava2:rxandroid:2.0.1'
+    implementation('com.google.api-client:google-api-client-android:1.23.0') {
+        exclude group: 'org.apache.httpcomponents'
+    }
+    implementation('com.google.apis:google-api-services-youtube:v3-rev187-1.23.0') {
+        exclude group: 'org.apache.httpcomponents'
+    }
+    implementation 'com.getkeepsafe.taptargetview:taptargetview:1.11.0'
+
+    implementation 'com.android.support:multidex:1.0.3'
+
+
+
+    implementation 'com.google.android.gms:play-services:8.3.0'
+//    implementation 'com.google.android.gms:play-services-ads:8.3.0'
+    implementation 'com.android.support.constraint:constraint-layout:1.0.2'
+
+}
+
+
+
+
+task sourcesJar(type: Jar) {
+    from android.sourceSets.main.java.srcDirs
+    classifier = 'sources'
+}
+
+task javadoc(type: Javadoc) {
+    failOnError  false
+    source = android.sourceSets.main.java.sourceFiles
+    classpath += project.files(android.getBootClasspath().join(File.pathSeparator))
+    classpath += configurations.compile
+}
+
+task javadocJar(type: Jar, dependsOn: javadoc) {
+    classifier = 'javadoc'
+    from javadoc.destinationDir
+}
+
+artifacts {
+    archives sourcesJar
+    archives javadocJar
+}
+
